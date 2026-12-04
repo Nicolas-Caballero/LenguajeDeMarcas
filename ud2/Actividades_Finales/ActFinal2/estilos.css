@@ -1,0 +1,270 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #e9efe9;
+    color: #222;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.contenedor {
+    width: 960px;
+    margin: 20px auto;
+    background-color: white;
+}
+
+header {
+    
+    background-color: #2f5d46;
+    color: white;
+    text-align: center;
+    padding: 22px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 175px;
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 25px;
+}
+
+header p {
+    margin: 0;
+}
+
+.sello {
+    
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background-color: #f08a24;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: #2f5d46;
+    text-align: center;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: inline-flex;
+}
+
+nav li {
+    margin: 0 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+}
+
+nav a:hover {
+    color: #f08a24;
+}
+
+main {
+    padding: 20px;
+}
+
+.grid{
+    display: grid;
+    grid-template-columns: 1fr,1fr,1fr,;
+    grid-template-areas: "titulo""tarjeta1 tarjeta2 tarjeta3";
+}
+
+section {
+    position: static;
+    margin-bottom: 32px;
+    scroll-margin-top: 55px;
+}
+
+h2 {
+    color: #2f5d46;
+    font-size: 21px;
+    margin: 8px 0 14px;
+}
+
+#inicio p {
+    line-height: 1.5;
+}
+
+.tarjetasrutas{
+    display: flex;
+}
+.tarjeta {
+    
+    position: relative;
+    vertical-align: top;
+    width: 270px;
+    height: 190px;
+    margin: 5px 16px 5px 0;
+    overflow: hidden;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px #ccc;
+    background-color: white;
+}
+
+.tarjeta:last-child {
+    margin-right: 0;
+}
+
+.tarjeta .foto {
+    width: 100%;
+    height: 85px;
+}
+
+.foto-verde {
+    background-color: #8fb996;
+}
+
+.foto-azul {
+    background-color: #a7c5d9;
+}
+
+.foto-amarillo {
+    background-color: #e5c07b;
+}
+
+.nivel {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #f08a24;
+    color: white;
+    padding: 4px 9px;
+    border-radius: 12px;
+    font-size: 11px;
+}
+
+.tarjeta h3 {
+    margin: 9px 10px 5px;
+    font-size: 15px;
+}
+
+.tarjeta p {
+    margin: 0 10px;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.tarjeta.central {
+    top: -12px;
+    box-shadow: 0 5px 12px #999;
+}
+
+.galeria {
+    position: relative;
+    height: 245px;
+    padding-top: 5px;
+}
+
+.polaroid {
+    position: absolute;
+    width: 280px;
+    height: 210px;
+    padding: 6px;
+    background-color: white;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 7px #aaa;
+}
+
+.polaroid .foto {
+    width: 100%;
+    height: 160px;
+}
+
+.polaroid p {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    width: 268px;
+    margin: 0;
+    padding: 7px;
+    background-color: #444;
+    color: white;
+    font-size: 12px;
+}
+
+.polaroid-uno {
+    left: 35px;
+    top: 10px;
+    z-index: 1;
+}
+
+.polaroid-dos {
+    left: 430px;
+    top: 10px;
+    z-index: 1;
+}
+
+.polaroid-tres {
+    left: 230px;
+    top: 40px;
+    z-index: 2;
+}
+
+.polaroid:hover {
+    z-index: 10;
+}
+
+.caja-opiniones {
+    height: 170px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f7f8f7;
+    padding: 12px;
+}
+
+.caja-opiniones article {
+    padding: 5px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+footer {
+    width: 960px;
+    margin: 0 auto;
+    padding: 15px;
+    color: #555;
+    text-align: center;
+}
+
+.subir {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background-color: #f08a24;
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px #999;
+}
+
+.subir:hover {
+    background-color: #d87516;
+}
