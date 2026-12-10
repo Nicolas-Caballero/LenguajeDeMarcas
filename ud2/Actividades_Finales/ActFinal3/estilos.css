@@ -30,10 +30,13 @@ body {
   padding: 28px 20px;
   background-color: #0b0b12;
   z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
 }
 
 .logo {
-  margin: 0 0 40px 0;
+  margin: 0;
   color: #ff4f81;
   font-size: 16px;
   font-weight: bold;
@@ -44,10 +47,9 @@ body {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-.menu-lateral li {
-  margin-bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
 }
 
 .menu-lateral a {
