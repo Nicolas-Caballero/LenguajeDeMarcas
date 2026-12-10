@@ -72,8 +72,8 @@ body {
   padding: 30px;
   background-color: #2a1b4d;
   display: flex;
-  justify-content: flex-start;  /* a la izquierda */
-  align-items: flex-end;        /* abajo */
+  justify-content: flex-start;  
+  align-items: flex-end;        
 }
 
 .portada h1 {
@@ -99,7 +99,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 5;
-  margin: 0 0 0 -2px;          /* tapa el borde rosa de la sección */
+  margin: 0 0 0 -2px;         
   padding: 18px 30px;
   background-color: #12121c;
   color: #38e1d0;
@@ -132,7 +132,7 @@ body {
   position: relative;
   font-size: 16px;
   display: grid;
-  grid-template-columns: 54px 1fr;   /* columna hora | columna texto */
+  grid-template-columns: 54px 1fr;   
 }
 
 /* punto redondo centrado sobre la línea */
@@ -155,7 +155,7 @@ body {
 .cartel {
   padding: 30px 30px 0 34px;
   display: flex;
-  flex-wrap: wrap;      /* pasan a la línea siguiente si no caben */
+  flex-wrap: wrap;      
   gap: 12px 16px;
 }
 
