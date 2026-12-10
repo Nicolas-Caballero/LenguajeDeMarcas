@@ -1,0 +1,198 @@
+/* ===== Festival Mar Sonora - estilos.css ===== */
+/* Colores: fondo #0b0b12, secciones #12121c, portada #2a1b4d
+   Acentos: rosa #ff4f81 y turquesa #38e1d0 */
+
+/* ----- General ----- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #0b0b12;
+  color: #eeeef5;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+}
+
+/* ----- 1. Menú lateral (FIXED) ----- */
+.menu-lateral {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 100%;
+  padding: 28px 20px;
+  background-color: #0b0b12;
+  z-index: 10;
+}
+
+.logo {
+  margin: 0 0 40px 0;
+  color: #ff4f81;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.menu-lateral ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu-lateral li {
+  margin-bottom: 26px;
+}
+
+.menu-lateral a {
+  color: #eeeef5;
+  text-decoration: none;
+}
+
+.menu-lateral a:hover {
+  color: #38e1d0;
+}
+
+/* ----- Contenido: deja hueco al menú ----- */
+.contenido {
+  margin-left: 200px;
+}
+
+/* ----- 2. Portada (RELATIVE + ABSOLUTE) ----- */
+.cabecera {
+  position: relative;
+  height: 300px;
+  background-color: #2a1b4d;
+}
+
+.portada {
+  position: absolute;
+  left: 30px;
+  bottom: 30px;
+}
+
+.portada h1 {
+  margin: 0 0 8px 0;
+  color: #38e1d0;
+  font-size: 40px;
+}
+
+.portada p {
+  margin: 0;
+  font-size: 17px;
+}
+
+/* ----- Secciones ----- */
+.seccion {
+  background-color: #12121c;
+  border-left: 2px solid #ff4f81;
+  padding-bottom: 60px;
+}
+
+/* ----- 3. Títulos de sección (STICKY) ----- */
+.seccion h2 {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  margin: 0 0 0 -2px;          /* tapa el borde rosa de la sección */
+  padding: 18px 30px;
+  background-color: #12121c;
+  color: #38e1d0;
+  font-size: 24px;
+  border-bottom: 2px solid #38e1d0;
+}
+
+/* ----- 4. Línea de tiempo (RELATIVE + ABSOLUTE) ----- */
+.horario {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 20px 30px 0 58px;
+}
+
+/* línea vertical */
+.horario::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 0;
+  left: 37px;
+  width: 2px;
+  background-color: #ff4f81;
+}
+
+.horario li {
+  position: relative;
+  margin-bottom: 26px;
+  font-size: 16px;
+}
+
+/* punto redondo centrado sobre la línea */
+.horario li::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: -27px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #38e1d0;
+}
+
+.horario strong {
+  color: #ff4f81;
+  margin-right: 8px;
+}
+
+/* ----- 5. Artistas: píldoras ----- */
+.cartel {
+  padding: 30px 30px 0 34px;
+}
+
+.cartel span {
+  display: inline-block;
+  margin: 0 12px 12px 0;
+  padding: 10px 20px;
+  border: 2px solid #ff4f81;
+  border-radius: 30px;
+  color: #eeeef5;
+}
+
+.cartel span:first-child {
+  background-color: #ff4f81;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* ----- 6. Preguntas: caja con scroll ----- */
+.faq {
+  height: 170px;
+  overflow: auto;
+  margin: 24px 30px 0 30px;
+  padding: 10px 16px;
+  border: 2px solid #38e1d0;
+  background-color: #1a1a2a;
+}
+
+.faq p {
+  margin: 12px 0;
+  line-height: 1.4;
+}
+
+/* ----- Pie (STATIC) ----- */
+.pie {
+  position: static;
+  padding: 20px 30px;
+  background-color: #0b0b12;
+  border-left: 2px solid #ff4f81;
+}
+
+.pie p {
+  margin: 0;
+}
