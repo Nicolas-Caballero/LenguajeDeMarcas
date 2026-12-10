@@ -154,11 +154,12 @@ body {
 /* ----- 5. Artistas: píldoras ----- */
 .cartel {
   padding: 30px 30px 0 34px;
+  display: flex;
+  flex-wrap: wrap;      /* pasan a la línea siguiente si no caben */
+  gap: 12px 16px;
 }
 
 .cartel span {
-  display: inline-block;
-  margin: 0 12px 12px 0;
   padding: 10px 20px;
   border: 2px solid #ff4f81;
   border-radius: 30px;
