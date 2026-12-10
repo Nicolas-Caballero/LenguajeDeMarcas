@@ -66,17 +66,14 @@ body {
   margin-left: 200px;
 }
 
-/* ----- 2. Portada (RELATIVE + ABSOLUTE) ----- */
+/* ----- 2. Portada (FLEX: portada abajo a la izquierda) ----- */
 .cabecera {
-  position: relative;
   height: 300px;
+  padding: 30px;
   background-color: #2a1b4d;
-}
-
-.portada {
-  position: absolute;
-  left: 30px;
-  bottom: 30px;
+  display: flex;
+  justify-content: flex-start;  /* a la izquierda */
+  align-items: flex-end;        /* abajo */
 }
 
 .portada h1 {
