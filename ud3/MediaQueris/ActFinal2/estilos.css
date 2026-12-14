@@ -1,25 +1,5 @@
-/* =====================================================================
-   CLUB DE SENDERISMO MONTE VERDE - CSS RESPONSIVE (MOBILE FIRST)
-   ---------------------------------------------------------------------
-   Cómo está organizado este archivo:
-   1) Primero van las REGLAS BASE, que son las del MÓVIL (< 768 px).
-   2) Al final van las MEDIA QUERIES con min-width, que AÑADEN cambios:
-        - @media (min-width: 768px)  -> tablet
-        - @media (min-width: 992px)  -> escritorio
-      Como usamos min-width, lo que se pone en tablet se hereda también
-      en escritorio (992 px también es >= 768 px). Por eso en escritorio
-      solo escribimos lo que cambia respecto a tablet.
-   3) Extras: @media (hover: hover) para ratón y @media print.
-
-   Los comentarios "CAMBIO:" explican qué se ha modificado respecto a la
-   versión anterior (la de 960 px fijos) y por qué.
-   ===================================================================== */
-
 * {
     box-sizing: border-box;
-    /* box-sizing: border-box hace que el padding y el borde se incluyan
-       dentro del ancho. Es clave en responsive: un elemento con width 100%
-       y padding no se sale de la pantalla. */
 }
 
 body {
@@ -30,47 +10,23 @@ body {
     font-size: 14px;
 }
 
-/* ---------------------------------------------------------------------
-   CONTENEDOR
-   --------------------------------------------------------------------- */
 .contenedor {
-    /* CAMBIO: antes era "width: 960px". En un móvil de 360 px eso provocaba
-       scroll horizontal porque la caja medía más que la pantalla.
-       Ahora ocupa todo el ancho disponible (100%) pero nunca más de 960 px
-       (max-width). "margin: auto" lo sigue centrando en pantallas grandes. */
     width: 100%;
     max-width: 960px;
     margin: 0 auto;
     background-color: white;
 }
 
-/* ---------------------------------------------------------------------
-   CABECERA + SELLO "Nueva temporada"  (filas 2 y 3 de la tabla)
-   --------------------------------------------------------------------- */
 header {
-    /* CAMBIO: antes era un flex con "gap: 175px". Ese hueco fijo de 175 px
-       no cabe en un móvil y empujaba el contenido fuera de la pantalla.
-       Ahora el sello va con position: absolute, así que la cabecera ya no
-       necesita flex. position: relative sirve para que el sello se coloque
-       tomando como referencia la cabecera (y no toda la página). */
     position: relative;
     background-color: #2f5d46;
     color: white;
     text-align: center;
-    /* CAMBIO: dejamos 88 px de padding a los lados para que el sello
-       (64 px + 12 px de separación + un pequeño margen) NO tape el título.
-       Se pone en los dos lados para que el texto siga centrado. */
     padding: 22px 88px;
 }
 
 header h1 {
     margin: 0 0 6px;
-    /* CAMBIO: antes era "font-size: 25px" (fijo). La tabla pide un tamaño
-       fluido con clamp(MÍNIMO, PREFERIDO, MÁXIMO):
-         - nunca baja de 1.6rem
-         - nunca sube de 2.6rem
-         - entre medias crece con el ancho de la pantalla (vw).
-       Así no hace falta cambiarlo en ninguna media query. */
     font-size: clamp(1.6rem, 1rem + 2.5vw, 2.6rem);
 }
 
@@ -79,19 +35,14 @@ header p {
 }
 
 .sello {
-    /* CAMBIO: position: absolute lo saca del flujo y lo coloca en la
-       esquina superior derecha de la cabecera (que es relative). */
     position: absolute;
     top: 12px;
     right: 12px;
-    /* CAMBIO: en móvil el círculo mide 64 px (antes 84 px) para que quepa
-       sin tapar el título. En tablet volverá a 84 px. */
     width: 64px;
     height: 64px;
     border-radius: 50%;
     background-color: #f08a24;
     color: white;
-    /* CAMBIO: letra algo más pequeña para que "temporada" quepa en 64 px. */
     font-size: 10px;
     font-weight: bold;
     display: flex;
@@ -100,18 +51,9 @@ header p {
     text-align: center;
 }
 
-/* ---------------------------------------------------------------------
-   MENÚ  (fila 1 de la tabla)
-   --------------------------------------------------------------------- */
 nav {
-    /* CAMBIO: en móvil el menú NO se queda pegado arriba (antes tenía
-       position: sticky siempre). Con los enlaces apilados ocupa mucho alto
-       y taparía media pantalla. El sticky se añade en la media query de
-       tablet. position: static es el valor normal. */
     position: static;
     background-color: #2f5d46;
-    /* CAMBIO: quitamos el padding lateral para que los enlaces lleguen
-       de borde a borde (a todo el ancho). */
     padding: 0;
 }
 
@@ -119,53 +61,33 @@ nav ul {
     margin: 0;
     padding: 0;
     list-style: none;
-    /* CAMBIO: en móvil los enlaces van apilados en vertical, así que la
-       lista es un flex en columna. */
     display: flex;
     flex-direction: column;
 }
 
 nav li {
-    /* CAMBIO: antes "margin: 0 12px". En vertical no queremos márgenes
-       laterales para que cada enlace ocupe todo el ancho. */
     margin: 0;
 }
 
 nav a {
-    /* CAMBIO: display: block hace que el enlace ocupe toda la fila, así se
-       puede pulsar en cualquier punto de la franja (mejor para el dedo). */
     display: block;
     color: white;
     text-decoration: none;
     padding: 12px;
     text-align: center;
-    /* Línea fina para separar visualmente los enlaces apilados. */
     border-top: 1px solid #3f7259;
 }
 
-/* El hover naranja se mantiene en todos los tramos (no va en ninguna
-   media query). */
 nav a:hover {
     color: #f08a24;
 }
 
-/* ---------------------------------------------------------------------
-   CONTENIDO PRINCIPAL
-   --------------------------------------------------------------------- */
 main {
-    /* CAMBIO: algo menos de padding en móvil para aprovechar la pantalla.
-       En tablet se vuelve a poner 20 px. */
     padding: 16px;
 }
 
-/* CAMBIO: se ha eliminado la regla ".grid" que había antes. Tenía errores
-   de sintaxis (comas en grid-template-columns) y ningún elemento del HTML
-   usa la clase "grid", así que no hacía nada. */
-
 section {
     margin-bottom: 32px;
-    /* Al pulsar un enlace del menú, deja hueco arriba para que el menú
-       pegajoso (sticky, en tablet/escritorio) no tape el título. */
     scroll-margin-top: 55px;
 }
 
@@ -179,43 +101,21 @@ h2 {
     line-height: 1.5;
 }
 
-/* ---------------------------------------------------------------------
-   TARJETAS DE RUTAS  (fila 4 de la tabla)
-   --------------------------------------------------------------------- */
 .tarjetasrutas {
-    /* CAMBIO: antes era "display: flex" con tarjetas de 270 px fijos:
-       3 x 270 px no caben en 360 px. Ahora usamos grid:
-       en móvil 1 columna (1fr = todo el ancho disponible).
-       En tablet y escritorio solo cambiamos el número de columnas. */
     display: grid;
     grid-template-columns: 1fr;
-    /* gap separa las tarjetas sin tener que usar márgenes. */
     gap: 16px;
 }
 
 .tarjeta {
-    /* position: relative es necesario para que la etiqueta de nivel
-       (absolute) se coloque respecto a SU tarjeta. */
     position: relative;
-    /* CAMBIO: antes "width: 270px" y "height: 190px". Quitamos el ancho
-       fijo: dentro del grid la tarjeta ocupa toda su columna. El alto pasa
-       a min-height para que, si el texto ocupa más, la tarjeta crezca en
-       lugar de cortar el texto. */
     min-height: 190px;
-    /* CAMBIO: antes "margin: 5px 16px 5px 0". Ya no hace falta porque la
-       separación la pone el gap del grid. */
-    margin: 0;
-    /* overflow: hidden recorta lo que se salga de la tarjeta (las esquinas
-       redondeadas recortan la foto y la etiqueta de nivel). */
     overflow: hidden;
     border: 1px solid #ddd;
     border-radius: 5px;
     box-shadow: 0 2px 5px #ccc;
     background-color: white;
 }
-
-/* CAMBIO: se ha quitado ".tarjeta:last-child { margin-right: 0 }"
-   porque ya no hay margin-right que anular (lo hace el gap). */
 
 .tarjeta .foto {
     width: 100%;
@@ -235,8 +135,6 @@ h2 {
 }
 
 .nivel {
-    /* La etiqueta va a 10 px de la esquina superior derecha de la tarjeta.
-       Esto ya funcionaba y se mantiene igual en todos los tramos. */
     position: absolute;
     top: 10px;
     right: 10px;
@@ -253,63 +151,34 @@ h2 {
 }
 
 .tarjeta p {
-    /* CAMBIO: añadido margen inferior para que el texto no toque el borde
-       ahora que la tarjeta crece con su contenido. */
     margin: 0 10px 10px;
     font-size: 12px;
     line-height: 1.35;
 }
 
-/* CAMBIO: la tarjeta central ya NO sube en móvil ni en tablet (antes
-   "top: -12px" siempre). En una sola columna se montaría encima de la
-   tarjeta de arriba. Solo sube en escritorio (ver media query 992 px). */
-
-/* ---------------------------------------------------------------------
-   GALERÍA DE POLAROIDS  (fila 5 de la tabla)
-   --------------------------------------------------------------------- */
 .galeria {
-    /* CAMBIO: antes era un contenedor de 245 px de alto con las fotos
-       colocadas con position: absolute y "left" en píxeles (35, 230 y
-       430 px). En móvil se salían de la pantalla y se solapaban.
-       Ahora es un grid igual que las tarjetas: 1 columna en móvil. */
     display: grid;
     grid-template-columns: 1fr;
     gap: 16px;
-    /* CAMBIO: quitamos "height: 245px". El alto lo marca su contenido. */
     padding-top: 5px;
 }
 
 .polaroid {
-    /* CAMBIO: de absolute a relative. Ya no colocamos la foto a mano con
-       left/top; la coloca el grid. Sigue siendo relative para que el pie
-       de foto (absolute) se pegue a SU borde inferior. */
     position: relative;
-    /* CAMBIO: quitamos "width: 280px" y "height: 210px".
-       El ancho lo da la columna del grid y el alto lo calcula
-       aspect-ratio: 4 / 3  -> el alto siempre es 3/4 del ancho. */
     aspect-ratio: 4 / 3;
-    /* CAMBIO: "Borde blanco de 6 px" que pide la tabla. Antes se simulaba
-       con padding: 6px; ahora es un borde de verdad. */
     border: 6px solid white;
     background-color: white;
     box-shadow: 0 2px 7px #aaa;
-    /* Para que el movimiento del hover (escritorio) sea suave. */
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .polaroid .foto {
     width: 100%;
-    /* CAMBIO: antes "height: 160px". Ahora la foto llena todo el alto de
-       la polaroid, que ya es proporcional gracias a aspect-ratio. */
     height: 100%;
 }
 
 .polaroid p {
-    /* El pie de foto sigue pegado al borde inferior de la polaroid. */
     position: absolute;
-    /* CAMBIO: bottom/left/right a 0 en vez de "width: 268px" fijo.
-       Con left: 0 y right: 0 el pie ocupa todo el ancho de la foto sea
-       cual sea su tamaño. */
     bottom: 0;
     left: 0;
     right: 0;
@@ -320,20 +189,7 @@ h2 {
     font-size: 12px;
 }
 
-/* CAMBIO: se han eliminado las reglas .polaroid-uno, .polaroid-dos y
-   .polaroid-tres (left, top y z-index). Servían para colocar y solapar
-   las fotos a mano; ahora el grid las coloca y ya no se solapan. */
-
-/* CAMBIO: el ".polaroid:hover { z-index: 10 }" se ha sustituido por el
-   efecto de subir 6 px, que solo se aplica en escritorio con ratón
-   (ver más abajo @media (min-width: 992px) and (hover: hover)). */
-
-/* ---------------------------------------------------------------------
-   OPINIONES  (fila 6 de la tabla)
-   --------------------------------------------------------------------- */
 .caja-opiniones {
-    /* En móvil: caja de 170 px de alto con scroll vertical y 1 columna.
-       Es el comportamiento que ya había, así que se deja como base. */
     height: 170px;
     overflow-y: auto;
     border: 1px solid #ddd;
@@ -347,39 +203,21 @@ h2 {
     border-bottom: 1px solid #e5e5e5;
 }
 
-/* ---------------------------------------------------------------------
-   PIE DE PÁGINA
-   --------------------------------------------------------------------- */
 footer {
-    /* CAMBIO: igual que el contenedor, "width: 960px" provocaba scroll
-       horizontal en móvil. Ahora: 100% hasta un máximo de 960 px. */
     width: 100%;
     max-width: 960px;
     margin: 0 auto;
     padding: 15px;
-    /* CAMBIO: espacio extra abajo para que el botón "Subir" (fijo en la
-       esquina) no tape el texto del pie al llegar al final. */
     padding-bottom: 70px;
     color: #555;
     text-align: center;
 }
 
-/* ---------------------------------------------------------------------
-   BOTÓN "SUBIR"  (fila 7 de la tabla)
-   --------------------------------------------------------------------- */
 .subir {
-    /* position: fixed lo deja siempre visible en la misma posición de la
-       pantalla aunque hagamos scroll. */
     position: fixed;
-    /* CAMBIO: en móvil va a 12 px de la esquina (antes 20 px).
-       En tablet se vuelve a poner a 20 px. */
     right: 12px;
     bottom: 12px;
-    /* z-index alto para que siempre quede por encima del contenido. */
     z-index: 30;
-    /* CAMBIO: zona de pulsación de al menos 44 x 44 px (tamaño mínimo
-       recomendado para tocar con el dedo). Con inline-flex centramos el
-       texto dentro de esa zona. */
     min-width: 44px;
     min-height: 44px;
     display: inline-flex;
@@ -397,27 +235,16 @@ footer {
     background-color: #d87516;
 }
 
-
-/* =====================================================================
-   TABLET  (768 px o más)
-   Todo lo de aquí dentro se aplica a partir de 768 px y, como usamos
-   min-width, TAMBIÉN se aplica en escritorio.
-   ===================================================================== */
 @media (min-width: 768px) {
-
     main {
         padding: 20px;
     }
 
-    /* --- Cabecera y sello (fila 2) --- */
     header {
-        /* Más hueco lateral porque el sello ahora es más grande:
-           84 px + 16 px de separación + margen = 112 px. */
         padding: 22px 112px;
     }
 
     .sello {
-        /* Círculo de 84 px a 16 px de la esquina. */
         width: 84px;
         height: 84px;
         top: 16px;
@@ -425,18 +252,14 @@ footer {
         font-size: 12px;
     }
 
-    /* --- Menú (fila 1) --- */
     nav {
-        /* Se queda pegado arriba al hacer scroll... */
         position: sticky;
         top: 0;
-        /* ...y siempre por encima del contenido. */
         z-index: 20;
         padding: 10px;
     }
 
     nav ul {
-        /* Enlaces en una fila. */
         flex-direction: row;
     }
 
@@ -445,103 +268,63 @@ footer {
     }
 
     nav a {
-        /* Ya no están apilados: quitamos la línea separadora. */
         border-top: none;
         padding: 8px 12px;
     }
 
-    /* --- Tarjetas (fila 4): 2 columnas --- */
     .tarjetasrutas {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    /* --- Galería (fila 5): 2 columnas --- */
     .galeria {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    /* --- Opiniones (fila 6) --- */
     .caja-opiniones {
-        /* Sin caja con scroll: quitamos el alto fijo y el scroll para que
-           se vean las 6 opiniones. */
         height: auto;
         overflow-y: visible;
-        /* 2 columnas con grid. */
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         column-gap: 20px;
     }
 
-    /* --- Botón Subir (fila 7): a 20 px de los bordes --- */
     .subir {
         right: 20px;
         bottom: 20px;
     }
 }
 
-
-/* =====================================================================
-   ESCRITORIO  (992 px o más)
-   Solo se escribe lo que cambia respecto a tablet; lo demás se hereda.
-   ===================================================================== */
 @media (min-width: 992px) {
-
-    /* --- Menú (fila 1): igual que tablet pero con los enlaces centrados --- */
     nav ul {
         justify-content: center;
     }
 
-    /* --- Tarjetas (fila 4): 3 columnas --- */
     .tarjetasrutas {
         grid-template-columns: repeat(3, 1fr);
-        /* Hueco arriba para que la tarjeta central, al subir, no se monte
-           sobre el título "Próximas rutas". */
         padding-top: 12px;
     }
 
     .tarjeta.central {
-        /* Sube 12 px SIN mover a las vecinas: con position: relative + top,
-           la tarjeta se desplaza visualmente pero su hueco en el grid se
-           queda donde estaba, así que las otras no se mueven.
-           (Si usáramos margin-top negativo sí afectaría a la fila.) */
         top: -12px;
-        /* Y lleva sombra más marcada para destacar. */
         box-shadow: 0 5px 12px #999;
     }
 
-    /* --- Galería (fila 5): 3 columnas, sin solaparse --- */
     .galeria {
         grid-template-columns: repeat(3, 1fr);
     }
 
-    /* --- Opiniones (fila 6): 3 columnas --- */
     .caja-opiniones {
         grid-template-columns: repeat(3, 1fr);
     }
 }
 
-
-/* =====================================================================
-   ESCRITORIO + RATÓN
-   (hover: hover) solo es verdadero si el dispositivo tiene un puntero que
-   puede "pasar por encima" (un ratón). En pantallas táctiles es falso, así
-   que el efecto no se queda "enganchado" al tocar una foto.
-   Se combina con min-width: 992px porque la tabla lo pide en escritorio.
-   ===================================================================== */
 @media (min-width: 992px) and (hover: hover) {
     .polaroid:hover {
-        /* Sube 6 px... */
         transform: translateY(-6px);
-        /* ...y gana sombra. */
         box-shadow: 0 10px 18px #888;
     }
 }
 
-
-/* =====================================================================
-   EXTRA OPCIONAL: IMPRESIÓN
-   Al imprimir no tiene sentido mostrar el menú ni el botón "Subir".
-   ===================================================================== */
 @media print {
     nav,
     .subir {
