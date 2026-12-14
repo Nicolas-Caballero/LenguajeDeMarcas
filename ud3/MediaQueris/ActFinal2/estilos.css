@@ -235,6 +235,8 @@ footer {
     background-color: #d87516;
 }
 
+/* Media queris*/
+
 @media (min-width: 768px) {
     main {
         padding: 20px;
