@@ -1,0 +1,118 @@
+/*
+  ============================================================
+  ESTILOS DE LA GALERÍA (estilos.css)
+  Bootstrap se encarga de la rejilla (filas, columnas) y de
+  las imágenes responsive (clase img-fluid). Este archivo solo
+  da el aspecto visual a la cabecera, el pie, el fondo y las
+  tarjetas.
+  ============================================================
+*/
+
+
+/* ------------------------------------------------------------
+   1. PALETA DE COLORES
+   :root es el elemento <html>. Aquí definimos "variables CSS":
+   nombres que guardan un color para reutilizarlo en todo el
+   archivo. Si quieres cambiar un color, solo lo cambias aquí.
+   Los colores son valores hexadecimales (#RRGGBB): el primer
+   par es rojo, el segundo verde y el tercero azul.
+   Se usan con var(--nombre).
+   ------------------------------------------------------------ */
+:root {
+  --marron: #6b4f3a;         /* marrón medio: bordes de acento  */
+  --marron-oscuro: #4a3628;  /* marrón oscuro: cabecera y textos */
+  --gris: #5f5f5f;           /* gris: texto general y pie        */
+  --gris-claro: #ece9e6;     /* gris muy suave: fondo de la página */
+  --blanco: #ffffff;         /* blanco: fondo de las tarjetas    */
+}
+
+
+/* ------------------------------------------------------------
+   2. PÁGINA COMPLETA
+   body es el contenido entero de la web.
+   ------------------------------------------------------------ */
+body {
+  background-color: var(--gris-claro);  /* color de fondo          */
+  color: var(--gris);                   /* color del texto         */
+  /* Lista de tipografías: el navegador usa la primera que tenga.
+     "serif" son letras con remates (como Georgia), más elegantes. */
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+
+/* ------------------------------------------------------------
+   3. CABECERA (<header>)
+   ------------------------------------------------------------ */
+header {
+  background-color: var(--marron-oscuro);
+  color: var(--blanco);
+  text-align: center;        /* centra el texto horizontalmente  */
+  padding: 2rem 1rem;        /* espacio interior: arriba/abajo 2rem, lados 1rem.
+                                rem es una unidad relativa al tamaño de letra base */
+}
+
+header h1 {
+  letter-spacing: 0.15em;    /* separa las letras entre sí       */
+  margin-bottom: 0.25rem;    /* espacio exterior bajo el título  */
+}
+
+
+/* ------------------------------------------------------------
+   4. PIE DE PÁGINA (<footer>)
+   ------------------------------------------------------------ */
+footer {
+  background-color: var(--gris);
+  color: var(--blanco);
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;          /* separación respecto al contenido de arriba */
+}
+
+
+/* ------------------------------------------------------------
+   5. TARJETAS
+   Cada coche está dentro de un div con la clase "tarjeta".
+   ------------------------------------------------------------ */
+.tarjeta {
+  background-color: var(--blanco);
+  border: 1px solid #d6cfc8;             /* borde fino en todas las caras */
+  border-top: 4px solid var(--marron);   /* franja gruesa solo arriba     */
+  border-radius: 0.5rem;                 /* esquinas redondeadas          */
+  /* Sombra: desplazamiento horizontal, vertical, difuminado y color.
+     rgba(...) es un color con transparencia (el último número, 0.15). */
+  box-shadow: 0 4px 12px rgba(74, 54, 40, 0.15);
+  overflow: hidden;                      /* recorta lo que sobresalga de las esquinas */
+  height: 100%;                          /* ocupa toda la altura de su columna */
+
+  /* Flexbox: coloca los elementos de la tarjeta uno debajo de otro
+     y permite que el texto ocupe el espacio sobrante (ver más abajo). */
+  display: flex;
+  flex-direction: column;                /* apila imagen y texto en vertical */
+
+  /* Transición: al cambiar algo (aquí, al pasar el ratón) se anima
+     durante 0.2 segundos en lugar de cambiar de golpe. */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* :hover se aplica mientras el ratón está encima de la tarjeta. */
+.tarjeta:hover {
+  transform: translateY(-4px);           /* sube 4px                      */
+  box-shadow: 0 8px 20px rgba(74, 54, 40, 0.25); /* sombra más marcada    */
+}
+
+/* La imagen dentro de la tarjeta. */
+.tarjeta img {
+  width: 100%;          /* ocupa todo el ancho de la tarjeta              */
+  height: 200px;        /* altura fija para que todas las tarjetas coincidan */
+  object-fit: cover;    /* recorta la foto para llenar el hueco sin deformarla */
+}
+
+/* El texto con el nombre del coche. */
+.tarjeta p {
+  margin: 0;                   /* quita el espacio por defecto de <p>     */
+  padding: 0.75rem 1rem;       /* espacio interior alrededor del texto    */
+  color: var(--marron-oscuro);
+  font-weight: bold;           /* negrita                                 */
+  text-align: center;
+  flex-grow: 1;                /* el texto crece y ocupa el espacio que sobre */
+}
